@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 
 # Directory containing your animated files
-WALLPAPER_DIR="$HOME/Pictures/gifs"
+GIF_DIR="path_to_your_gif_foler"
 
 # Time between changes (5 minutes)
-INTERVAL=100
+INTERVAL=300
 
 SOCKET="/tmp/mpv-wallpaper.sock"
 
@@ -16,6 +16,7 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 # Find all GIF and WebP files
+
 mapfile -d '' files < <(
     find "$WALLPAPER_DIR" -type f \
         \( -iname "*.gif" -o -iname "*.webp" \) -print0
